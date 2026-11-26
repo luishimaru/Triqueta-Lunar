@@ -260,10 +260,11 @@
             
             <div style="display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 15px;">
                 <span style="font-family: 'Oswald';">PERSONALIZADO:</span>
-                <input type="number" id="customW" placeholder="Ancho" style="width: 70px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #555; background: #222; color: white;" min="3" onchange="seleccionarPersonalizado()"> cm
+                <input type="number" id="customW" placeholder="Ancho" style="width: 70px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #555; background: #222; color: white;" min="1" step="0.1" oninput="seleccionarPersonalizado()"> cm
                 <span>x</span>
-                <input type="number" id="customH" placeholder="Alto" style="width: 70px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #555; background: #222; color: white;" min="3" onchange="seleccionarPersonalizado()"> cm
+                <input type="number" id="customH" placeholder="Alto" style="width: 70px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #555; background: #222; color: white;" min="1" step="0.1" oninput="seleccionarPersonalizado()"> cm
             </div>
+            <div id="customInfo" style="text-align: center; margin-top: 10px; min-height: 1.2em; font-size: 0.95rem;"></div>
         </div>
 
         <!-- PASO 2: CANTIDAD Y ORIGEN -->
@@ -390,6 +391,7 @@
                 btnElement.classList.add('active');
                 document.getElementById('customW').value = '';
                 document.getElementById('customH').value = '';
+                document.getElementById('customInfo').innerHTML = '';
             }
 
             cfg.w = parseFloat(w);
@@ -413,7 +415,16 @@
             let cw = parseFloat(document.getElementById('customW').value);
             let ch = parseFloat(document.getElementById('customH').value);
             
-            if(isNaN(cw) || isNaN(ch) || cw < 3 || ch < 3) return;
+            const info = document.getElementById('customInfo');
+
+            if(isNaN(cw) || isNaN(ch)) { info.innerHTML = ''; return; }
+
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+
+            if (cw < 1 || ch < 1) {
+                info.innerHTML = '<span style="color:#e57373;">La medida mínima es 1 x 1 cm.</span>';
+                return;
+            }
 
             let widthToTest = cw;
             let heightToTest = ch;
@@ -423,13 +434,13 @@
             }
 
             if (widthToTest > 28.5 || heightToTest > 38.5) {
-                alert("El tamaño máximo de impresión por paquete es de 28.5 x 38.5 cm.");
-                document.getElementById('customW').value = '';
-                document.getElementById('customH').value = '';
+                info.innerHTML = '<span style="color:#e57373;">El tamaño máximo por paquete es 28.5 x 38.5 cm.</span>';
                 return;
             }
 
             seleccionarTamaño(widthToTest, heightToTest, null);
+            let costoUnitario = Math.round(cfg.precioHojaActual / cfg.qtyPorHoja);
+            info.innerHTML = `<b>${cfg.qtyPorHoja} unds.</b> por paquete · <span style="color:#4caf50; font-weight:bold;">$${costoUnitario.toLocaleString('es-CO')} c/u</span>`;
         }
 
         // 3. MULTIPLICADOR
