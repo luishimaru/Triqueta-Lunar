@@ -2928,6 +2928,231 @@
     "banda": "Violator",
     "imagen": "Violator.png",
     "categoria": "Thrash Metal"
+  },
+  {
+    "banda": "Almafuerte",
+    "imagen": "Almafuerte.png",
+    "categoria": "Heavy Metal"
+  },
+  {
+    "banda": "Anabantha",
+    "imagen": "Anabantha.png",
+    "categoria": "Gothic Metal"
+  },
+  {
+    "banda": "Andrés Calamaro",
+    "imagen": "Andres-calamaro.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Aterciopelados",
+    "imagen": "Aterciopelados.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Avalanch",
+    "imagen": "Avalanch.png",
+    "categoria": "Heavy Metal"
+  },
+  {
+    "banda": "Babasónicos",
+    "imagen": "Babasónicos.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Barricada",
+    "imagen": "Barricada.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Bersuit Vergarabat",
+    "imagen": "Bersuit-Vergarabat.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Café Tacvba",
+    "imagen": "Café-Tacvba.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Caramelos de Cianuro",
+    "imagen": "Caramelos-de-Cianuro.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Chancho en Piedra",
+    "imagen": "Chancho-en-Piedra.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Charly García",
+    "imagen": "Charly-García.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Duncan Dhu",
+    "imagen": "Duncan-Dhu.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Ekhymosis",
+    "imagen": "ekhymosis.png",
+    "categoria": "Thrash Metal"
+  },
+  {
+    "banda": "El Cuarteto de Nos",
+    "imagen": "El-Cuarteto-de-Nos.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "El Tri",
+    "imagen": "El-Tri.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Enanitos Verdes",
+    "imagen": "Enanitos-Verdes.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Estopa",
+    "imagen": "Estopa.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Extremoduro",
+    "imagen": "Extremoduro.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Fito & Fitipaldis",
+    "imagen": "Fito-&-Fitipaldis.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Fito Páez",
+    "imagen": "Fito-Páez.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Fleshgod Apocalypse",
+    "imagen": "fleshgod-apocalypse.png",
+    "categoria": "Symphonic Death Metal"
+  },
+  {
+    "banda": "Gustavo Cerati",
+    "imagen": "Gustavo-Cerati.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Hombres G",
+    "imagen": "Hombres-G.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Horcas",
+    "imagen": "Horcas.png",
+    "categoria": "Heavy Metal"
+  },
+  {
+    "banda": "Ilegales",
+    "imagen": "Ilegales.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Jaguares",
+    "imagen": "Jaguares.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Jarabe de Palo",
+    "imagen": "Jarabe-de-palo.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Kraken",
+    "imagen": "Kraken-logo.png",
+    "categoria": "Heavy Metal"
+  },
+  {
+    "banda": "La Ley",
+    "imagen": "La-Ley.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "La Oreja de Van Gogh",
+    "imagen": "LA-OREJA-DE-VAN-GOGH.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "La Renga",
+    "imagen": "La-Renga.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "La Vela Puerca",
+    "imagen": "La-Vela-Puerca.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Auténticos Decadentes",
+    "imagen": "Los-Auténticos-Decadentes.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Bunkers",
+    "imagen": "Los-bunkers.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Caligaris",
+    "imagen": "Los-Caligaris.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Pericos",
+    "imagen": "Los-Pericos.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Prisioneros",
+    "imagen": "Los-Prisioneros.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Rodríguez",
+    "imagen": "Los-Rodriguez.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Los Suaves",
+    "imagen": "Los-Suaves.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Maná",
+    "imagen": "Maná.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Marea",
+    "imagen": "Marea.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Molotov",
+    "imagen": "Molotov.png",
+    "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Tierra Santa",
+    "imagen": "Tierra-Santa.png",
+    "categoria": "Heavy Metal"
+  },
+  {
+    "banda": "Zoé",
+    "imagen": "Zoé.png",
+    "categoria": "Rock en Español"
   }
 
 ]
