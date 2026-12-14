@@ -60,18 +60,33 @@
         return null;
     }
 
+    // Ruta original de la página (la barra de direcciones puede cambiar a ver/...)
+    const urlPagina = location.origin + location.pathname;
+    // Al cambiar la barra a ver/<catálogo>/<banda>.html, las rutas relativas
+    // (imágenes, pines.json, carrito...) se seguirían resolviendo desde aquí.
+    if (!document.querySelector('base')) {
+        const base = document.createElement('base');
+        base.href = urlPagina.replace(/[^/]*$/, '');
+        document.head.prepend(base);
+    }
+    // Filtro con el que se abrió la página (se guarda antes de tocar la barra)
+    const paramsIniciales = new URLSearchParams(location.search);
+    // No se toca la barra de direcciones hasta que el catálogo haya cargado
+    let catalogoListo = false;
+
     function construirURL(filtro) {
-        const url = new URL(location.href);
-        url.search = '';
-        url.hash = '';
+        const url = new URL(urlPagina);
         if (filtro) url.searchParams.set(filtro.clave, filtro.valor);
         // Espacios como %20 en vez de "+" (se ve mejor en WhatsApp)
         return url.toString().replace(/\+/g, '%20');
     }
 
+    // Si la búsqueda es una banda, la barra de direcciones muestra el enlace
+    // de ver/ (con collage para WhatsApp), así se puede copiar directamente.
     function sincronizarURL() {
+        if (!catalogoListo) return;
         const filtro = filtroActual();
-        const nueva = construirURL(filtro);
+        const nueva = (filtro && enlaceDeBanda()) || construirURL(filtro);
         if (nueva !== location.href) history.replaceState(null, '', nueva);
         btnCompartir.classList.toggle('visible', !!filtro);
     }
@@ -121,7 +136,7 @@
     if (nombresCatalogo[pagina]) {
         fetch('ver/indice.json')
             .then(r => (r.ok ? r.json() : null))
-            .then(d => { indiceBandas = d; })
+            .then(d => { indiceBandas = d; sincronizarURL(); })
             .catch(() => {});
     }
 
@@ -137,7 +152,7 @@
             const actuales = listaFiltroActual.map(p => p.imagen).sort().join('|');
             banda = bandas.find(b => b.i.join('|') === actuales);
         }
-        return banda ? new URL(`ver/${pagina}/${banda.s}.html`, location.href).toString() : null;
+        return banda ? new URL(`ver/${pagina}/${banda.s}.html`, urlPagina).toString() : null;
     }
 
     btnCompartir.addEventListener('click', async () => {
@@ -161,10 +176,33 @@
         else window.prompt('Copia este enlace:', url);
     });
 
+    // ---------- Bajar directo a las imágenes al abrir un enlace ----------
+    function irAResultados() {
+        const grid = document.getElementById('catalogGrid');
+        if (!grid) return;
+        const bajar = () => {
+            // El menú superior se carga aparte; si está fijo, se descuenta su altura
+            const menu = document.querySelector('.main-nav, nav');
+            const pos = menu ? getComputedStyle(menu).position : '';
+            const alturaMenu = (pos === 'fixed' || pos === 'sticky') ? menu.offsetHeight : 0;
+            window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - alturaMenu - 15, behavior: 'auto' });
+        };
+        bajar();
+        // Las fotos y fuentes de arriba pueden mover la página al terminar de
+        // cargar: se reajusta mientras la persona no haya hecho scroll ella misma.
+        let tocado = false;
+        const marcar = () => { tocado = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, marcar, { once: true, passive: true }));
+        const reajustar = () => { if (!tocado) bajar(); };
+        if (document.readyState !== 'complete') window.addEventListener('load', reajustar, { once: true });
+        [300, 800, 1500].forEach(ms => setTimeout(reajustar, ms));
+    }
+
     // ---------- Aplicar filtro recibido en la URL ----------
     // Devuelve true si la URL traía un filtro válido y se aplicó.
     window.aplicarFiltroDesdeURL = function () {
-        const params = new URLSearchParams(location.search);
+        catalogoListo = true;
+        const params = paramsIniciales;
         const buscar = (params.get('buscar') || params.get('q') || '').trim();
         const genero = (params.get('genero') || '').trim().toLowerCase();
         const letra = (params.get('letra') || '').trim().toUpperCase();
@@ -188,7 +226,7 @@
 
         if (aplicado) {
             sincronizarURL();
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            irAResultados();
         }
         return aplicado;
     };
