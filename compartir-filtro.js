@@ -176,6 +176,129 @@
         else window.prompt('Copia este enlace:', url);
     });
 
+    // ---------- Autocompletado de bandas en el buscador ----------
+    // Al escribir las primeras letras muestra las bandas disponibles; al
+    // elegir una se filtra exactamente esa banda (y la barra de direcciones
+    // queda con su enlace con collage, listo para copiar).
+    const norm = t => (typeof normalizarTexto === 'function'
+        ? normalizarTexto(t)
+        : (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, ''));
+
+    estilo.textContent += `
+        .autocompletar-caja { position: relative; width: 100%; max-width: 400px; margin: 0 auto; text-align: left; }
+        .autocompletar-caja .search-bar { display: block; }
+        .autocompletar-lista { position: absolute; left: 0; right: 0; z-index: 50; margin: -1.3rem 0 0; padding: 4px 0; list-style: none; background: #111; border: 1px solid var(--accent-red, #882222); border-radius: 5px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); max-height: 320px; overflow-y: auto; display: none; }
+        .autocompletar-lista.abierta { display: block; }
+        .autocompletar-lista li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; color: #ddd; font-size: 0.98rem; }
+        .autocompletar-lista li small { color: #888; white-space: nowrap; font-size: 0.8rem; }
+        .autocompletar-lista li.marcada, .autocompletar-lista li:hover { background: var(--accent-red, #882222); color: #fff; }
+        .autocompletar-lista li.marcada small, .autocompletar-lista li:hover small { color: #ddd; }
+    `;
+
+    const caja = document.createElement('div');
+    caja.className = 'autocompletar-caja';
+    searchInput.parentNode.insertBefore(caja, searchInput);
+    caja.appendChild(searchInput);
+    const lista = document.createElement('ul');
+    lista.className = 'autocompletar-lista';
+    lista.setAttribute('role', 'listbox');
+    caja.appendChild(lista);
+    searchInput.setAttribute('autocomplete', 'off');
+    searchInput.setAttribute('role', 'combobox');
+    searchInput.setAttribute('aria-autocomplete', 'list');
+
+    let sugerencias = [];
+    let marcada = -1;
+    let eligiendo = false;
+
+    function buscarSugerencias(texto) {
+        const t = norm(texto);
+        if (!t || !indiceBandas) return [];
+        const conPalabra = new RegExp('(^|[^a-z0-9])' + texto.trim().toLowerCase().normalize('NFD')
+            .replace(/[̀-ͯ]/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        return (indiceBandas.bandas || [])
+            .filter(b => b.n && b.k.includes(t))
+            .map(b => {
+                const nombre = b.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+                // 0 = empieza igual, 1 = alguna palabra empieza igual, 2 = lo contiene
+                const orden = b.k.startsWith(t) ? 0 : (conPalabra.test(nombre) ? 1 : 2);
+                return { b, orden };
+            })
+            .sort((x, y) => x.orden - y.orden || y.b.i.length - x.b.i.length || x.b.n.localeCompare(y.b.n))
+            .slice(0, 8)
+            .map(x => x.b);
+    }
+
+    function cerrarLista() {
+        lista.classList.remove('abierta');
+        searchInput.setAttribute('aria-expanded', 'false');
+        marcada = -1;
+    }
+
+    function pintarLista() {
+        lista.innerHTML = '';
+        sugerencias.forEach((b, idx) => {
+            const li = document.createElement('li');
+            li.setAttribute('role', 'option');
+            if (idx === marcada) li.classList.add('marcada');
+            const nombre = document.createElement('span');
+            nombre.textContent = b.n;
+            const cuenta = document.createElement('small');
+            cuenta.textContent = b.i.length === 1 ? '1 diseño' : `${b.i.length} diseños`;
+            li.append(nombre, cuenta);
+            // pointerdown para que se elija antes de que el buscador pierda el foco
+            li.addEventListener('pointerdown', (e) => { e.preventDefault(); elegir(idx); });
+            lista.appendChild(li);
+        });
+        const abrir = sugerencias.length > 0;
+        lista.classList.toggle('abierta', abrir);
+        searchInput.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    }
+
+    function elegir(idx) {
+        const b = sugerencias[idx];
+        if (!b) return;
+        eligiendo = true;
+        searchInput.value = b.n;
+        searchInput.dispatchEvent(new Event('input'));
+        eligiendo = false;
+        cerrarLista();
+        searchInput.blur(); // cierra el teclado del celular para ver los resultados
+    }
+
+    searchInput.addEventListener('input', () => {
+        if (eligiendo) return;
+        sugerencias = buscarSugerencias(searchInput.value);
+        // Si lo escrito ya es exactamente una banda, no hace falta la lista
+        if (sugerencias.length === 1 && sugerencias[0].k === norm(searchInput.value)) sugerencias = [];
+        marcada = -1;
+        pintarLista();
+    });
+    searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim()) {
+            sugerencias = buscarSugerencias(searchInput.value);
+            if (sugerencias.length === 1 && sugerencias[0].k === norm(searchInput.value)) sugerencias = [];
+            pintarLista();
+        }
+    });
+    searchInput.addEventListener('blur', () => setTimeout(cerrarLista, 150));
+    searchInput.addEventListener('keydown', (e) => {
+        if (!lista.classList.contains('abierta')) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const n = sugerencias.length;
+            marcada = e.key === 'ArrowDown' ? (marcada + 1) % n : (marcada - 1 + n) % n;
+            pintarLista();
+            const li = lista.children[marcada];
+            if (li) li.scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            elegir(marcada >= 0 ? marcada : 0);
+        } else if (e.key === 'Escape') {
+            cerrarLista();
+        }
+    });
+
     // ---------- Bajar directo a las imágenes al abrir un enlace ----------
     function irAResultados() {
         const grid = document.getElementById('catalogGrid');

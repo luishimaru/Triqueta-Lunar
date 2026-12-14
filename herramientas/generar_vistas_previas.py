@@ -86,10 +86,19 @@ def claves_de_busqueda(pines):
     claves = {}
     for b in bases:
         claves.setdefault(normalizar(b), b)
+    de_bases = set(claves)
     for nk, nombres in prefijos.items():
         if len(nombres) >= 2 and nombres[0].lower() not in PALABRAS_VACIAS:
             claves.setdefault(nk, nombres[0])
-    return {nk: nom for nk, nom in claves.items() if nk}
+    claves = {nk: nom for nk, nom in claves.items() if nk}
+
+    # Un prefijo que muestra exactamente los mismos diseños que un nombre más
+    # largo sobra ('Ángeles' / 'Ángeles del' -> 'Ángeles del Infierno').
+    firma = {nk: tuple(p['imagen'] for p in coincidencias(pines, nk)) for nk in claves}
+    for nk in [k for k in claves if k not in de_bases]:
+        if any(o != nk and o.startswith(nk) and firma[o] == firma[nk] for o in claves):
+            del claves[nk]
+    return claves
 
 
 def coincidencias(pines, nk):
@@ -269,7 +278,7 @@ def main():
             (RAIZ / ruta).write_text(
                 pagina_html(url_sitio, cat, cfg, nombre, len(hits), f'{url_sitio}/ver/img/{nombre_img}', ruta),
                 encoding='utf-8')
-        indice.append({'s': s, 'k': nk, 'i': sorted(p['imagen'] for p in hits)})
+        indice.append({'s': s, 'n': nombre, 'k': nk, 'i': sorted(p['imagen'] for p in hits)})
 
     for nombre_img, ruta in imagenes_previas.items():
         if nombre_img not in imagenes_usadas:
