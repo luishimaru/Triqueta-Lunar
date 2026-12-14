@@ -43,13 +43,14 @@ function aplicarDescuentosEspeciales() {
             item.precio = (totales.Aretes >= 12) ? 3000 : 5000;
         } 
         else if (item.tipo === 'Pin') {
-            if (item.cantidad >= 12) item.precio = 25000 / 12; 
-            else if (totales.Pin >= 12) item.precio = 5000;
+            if (item.cantidad >= 12) item.precio = 25000 / 12;   // Docena x1 modelo: $25.000
+            else if (totales.Pin >= 12) item.precio = 7000;      // Docena surtida: $84.000
+            else if (totales.Pin >= 6) item.precio = 8000;       // Media docena surtida: $48.000
             else item.precio = 10000;
         } 
         else if (item.tipo === 'Llavero') {
             if (item.cantidad >= 12) item.precio = 48000 / 12;      // Docena x1 modelo: $48.000
-            else if (totales.Llavero >= 12) item.precio = 80000 / 12; // Docena surtida: $80.000
+            else if (totales.Llavero >= 12) item.precio = 9000;       // Docena surtida: $108.000
             else item.precio = 15000;
         }
         else if (item.tipo === 'Camiseta Frontal') {
@@ -132,6 +133,7 @@ function actualizarCarritoUI() {
 
     let mensajesPromo = [];
     if (totalesCat.Pin >= 12) mensajesPromo.push("✨ ¡Precio mayorista en Pines aplicado!");
+    else if (totalesCat.Pin >= 6) mensajesPromo.push("✨ ¡Precio de media docena en Pines aplicado!");
     if (totalesCat.Llavero >= 12) mensajesPromo.push("🔑 ¡Precio mayorista en Llaveros aplicado!");
     if (totalesCat.Aretes >= 12) mensajesPromo.push("💎 ¡Precio mayorista en Aretes aplicado!");
     if (totalesCat.Camiseta >= 4) mensajesPromo.push("👕 ¡Precio mayorista en Camisetas aplicado!");
