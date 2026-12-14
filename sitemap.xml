@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://triquetalunar.com/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://triquetalunar.com/pines.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -183,6 +183,11 @@
       <image:caption>Pin de Anthrax (Thrash Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Anthrax-Not.png</image:loc>
+      <image:title>Pin de Anthrax NOT | Triqueta Lunar</image:title>
+      <image:caption>Pin de Anthrax NOT (Thrash Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Anti-Flag.png</image:loc>
       <image:title>Pin de Anti Flag | Triqueta Lunar</image:title>
       <image:caption>Pin de Anti Flag (Punk Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -281,6 +286,11 @@
       <image:loc>https://triquetalunar.com/pines/Babas%C3%B3nicos.png</image:loc>
       <image:title>Pin de Babasónicos | Triqueta Lunar</image:title>
       <image:caption>Pin de Babasónicos (Rock en Español) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Baby-Metal.png</image:loc>
+      <image:title>Pin de Babymetal | Triqueta Lunar</image:title>
+      <image:caption>Pin de Babymetal (Kawaii Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Bad-Brains.png</image:loc>
@@ -453,6 +463,11 @@
       <image:caption>Pin de Bon Jovi (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Boston.png</image:loc>
+      <image:title>Pin de Boston | Triqueta Lunar</image:title>
+      <image:caption>Pin de Boston (Classic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Bring-Me-The-Horizon.png</image:loc>
       <image:title>Pin de Bring Me The Horizon | Triqueta Lunar</image:title>
       <image:caption>Pin de Bring Me The Horizon (Metalcore) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -466,6 +481,11 @@
       <image:loc>https://triquetalunar.com/pines/Brujer%C3%ADa.png</image:loc>
       <image:title>Pin de Brujería | Triqueta Lunar</image:title>
       <image:caption>Pin de Brujería (Death Metal / Grindcore) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Brutal-pig.png</image:loc>
+      <image:title>Pin de Brutal Pig | Triqueta Lunar</image:title>
+      <image:caption>Pin de Brutal Pig (Death Metal / Grindcore) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Bulldog.png</image:loc>
@@ -758,6 +778,11 @@
       <image:caption>Pin de Def Leppard Logo (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Deftones.png</image:loc>
+      <image:title>Pin de Deftones | Triqueta Lunar</image:title>
+      <image:caption>Pin de Deftones (Alternative Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Deicide.png</image:loc>
       <image:title>Pin de Deicide | Triqueta Lunar</image:title>
       <image:caption>Pin de Deicide (Death Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -861,6 +886,11 @@
       <image:loc>https://triquetalunar.com/pines/DragonForce.png</image:loc>
       <image:title>Pin de DragonForce | Triqueta Lunar</image:title>
       <image:caption>Pin de DragonForce (Power Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Dream-Theater.png</image:loc>
+      <image:title>Pin de Dream Theater | Triqueta Lunar</image:title>
+      <image:caption>Pin de Dream Theater (Progressive Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Dropkick-Murphys.png</image:loc>
@@ -983,6 +1013,11 @@
       <image:caption>Pin de Expulsados (Punk Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Extreme.png</image:loc>
+      <image:title>Pin de Extreme | Triqueta Lunar</image:title>
+      <image:caption>Pin de Extreme (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Extreme-Noise-Terror.png</image:loc>
       <image:title>Pin de Extreme Noise Terror | Triqueta Lunar</image:title>
       <image:caption>Pin de Extreme Noise Terror (Hardcore Punk) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -1033,6 +1068,11 @@
       <image:caption>Pin de Five Finger Death Punch (Groove Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Fleetwood-Mac.png</image:loc>
+      <image:title>Pin de Fleetwood Mac | Triqueta Lunar</image:title>
+      <image:caption>Pin de Fleetwood Mac (Classic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Flema.png</image:loc>
       <image:title>Pin de Flema | Triqueta Lunar</image:title>
       <image:caption>Pin de Flema (Punk Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -1076,6 +1116,11 @@
       <image:loc>https://triquetalunar.com/pines/Gatillazo.png</image:loc>
       <image:title>Pin de Gatillazo | Triqueta Lunar</image:title>
       <image:caption>Pin de Gatillazo (Punk Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Genesis.png</image:loc>
+      <image:title>Pin de Genesis | Triqueta Lunar</image:title>
+      <image:caption>Pin de Genesis (Progressive Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Ghost.png</image:loc>
@@ -1176,6 +1221,11 @@
       <image:loc>https://triquetalunar.com/pines/HammerFall.png</image:loc>
       <image:title>Pin de HammerFall | Triqueta Lunar</image:title>
       <image:caption>Pin de HammerFall (Power Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Heart.png</image:loc>
+      <image:title>Pin de Heart | Triqueta Lunar</image:title>
+      <image:caption>Pin de Heart (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Heat.png</image:loc>
@@ -1363,6 +1413,11 @@
       <image:caption>Pin de Jarabe de Palo (Rock en Español) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Jethro-Tull.png</image:loc>
+      <image:title>Pin de Jethro Tull | Triqueta Lunar</image:title>
+      <image:caption>Pin de Jethro Tull (Progressive Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Jimi-Hendrix.png</image:loc>
       <image:title>Pin de Jimi Hendrix | Triqueta Lunar</image:title>
       <image:caption>Pin de Jimi Hendrix (Psychedelic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -1371,6 +1426,11 @@
       <image:loc>https://triquetalunar.com/pines/Journey.png</image:loc>
       <image:title>Pin de Journey | Triqueta Lunar</image:title>
       <image:caption>Pin de Journey (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Joy-Division.png</image:loc>
+      <image:title>Pin de Joy Division | Triqueta Lunar</image:title>
+      <image:caption>Pin de Joy Division (Post-Punk) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Judas-british-steel.png</image:loc>
@@ -1561,6 +1621,11 @@
       <image:loc>https://triquetalunar.com/pines/Lacuna-Coil.png</image:loc>
       <image:title>Pin de Lacuna Coil | Triqueta Lunar</image:title>
       <image:caption>Pin de Lacuna Coil (Gothic Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/lady-baby.png</image:loc>
+      <image:title>Pin de Ladybaby | Triqueta Lunar</image:title>
+      <image:caption>Pin de Ladybaby (Kawaii Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Lamb-of-God.png</image:loc>
@@ -1983,6 +2048,11 @@
       <image:caption>Pin de Muro (Speed Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Mxpx.png</image:loc>
+      <image:title>Pin de MxPx | Triqueta Lunar</image:title>
+      <image:caption>Pin de MxPx (Pop Punk) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/My-Chemical-Romance.png</image:loc>
       <image:title>Pin de My Chemical Romance | Triqueta Lunar</image:title>
       <image:caption>Pin de My Chemical Romance (Alternative Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -2076,6 +2146,11 @@
       <image:loc>https://triquetalunar.com/pines/Nuclear-Assault.png</image:loc>
       <image:title>Pin de Nuclear Assault | Triqueta Lunar</image:title>
       <image:caption>Pin de Nuclear Assault (Thrash Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Oasis.png</image:loc>
+      <image:title>Pin de Oasis | Triqueta Lunar</image:title>
+      <image:caption>Pin de Oasis (Alternative Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Obituary.png</image:loc>
@@ -2231,6 +2306,11 @@
       <image:loc>https://triquetalunar.com/pines/Pink-Floyd.png</image:loc>
       <image:title>Pin de Pink Floyd | Triqueta Lunar</image:title>
       <image:caption>Pin de Pink Floyd (Progressive Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Pink-Floyd-The-Wall.png</image:loc>
+      <image:title>Pin de Pink Floyd - The Wall | Triqueta Lunar</image:title>
+      <image:caption>Pin de Pink Floyd - The Wall (Progressive Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Poison.png</image:loc>
@@ -2478,6 +2558,11 @@
       <image:caption>Pin de Saratoga (Heavy Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Sarcofago.png</image:loc>
+      <image:title>Pin de Sarcófago | Triqueta Lunar</image:title>
+      <image:caption>Pin de Sarcófago (Black/Death Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Satan-Ram.png</image:loc>
       <image:title>Pin de Satan Ram | Triqueta Lunar</image:title>
       <image:caption>Pin de Satan Ram (Gothic / Ocultismo) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -2571,6 +2656,11 @@
       <image:loc>https://triquetalunar.com/pines/Sirenia.png</image:loc>
       <image:title>Pin de Sirenia | Triqueta Lunar</image:title>
       <image:caption>Pin de Sirenia (Gothic Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/Six-feet-under.png</image:loc>
+      <image:title>Pin de Six Feet Under | Triqueta Lunar</image:title>
+      <image:caption>Pin de Six Feet Under (Death Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Ska-logo.png</image:loc>
@@ -2788,6 +2878,11 @@
       <image:caption>Pin de Sum41 (Pop Punk) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Survivor.png</image:loc>
+      <image:title>Pin de Survivor | Triqueta Lunar</image:title>
+      <image:caption>Pin de Survivor (Hard Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Symphony-X.png</image:loc>
       <image:title>Pin de Symphony X | Triqueta Lunar</image:title>
       <image:caption>Pin de Symphony X (Progressive Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -2893,6 +2988,11 @@
       <image:caption>Pin de The Offspring (Punk Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/The-Police.png</image:loc>
+      <image:title>Pin de The Police | Triqueta Lunar</image:title>
+      <image:caption>Pin de The Police (Classic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/The-Rolling-Stones.png</image:loc>
       <image:title>Pin de The Rolling Stones | Triqueta Lunar</image:title>
       <image:caption>Pin de The Rolling Stones (Classic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -2968,6 +3068,11 @@
       <image:caption>Pin de Tool (Progressive Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Toto.png</image:loc>
+      <image:title>Pin de Toto | Triqueta Lunar</image:title>
+      <image:caption>Pin de Toto (Classic Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Transmetal.png</image:loc>
       <image:title>Pin de Transmetal | Triqueta Lunar</image:title>
       <image:caption>Pin de Transmetal (Thrash Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -3006,6 +3111,11 @@
       <image:loc>https://triquetalunar.com/pines/Turnstile.png</image:loc>
       <image:title>Pin de Turnstile | Triqueta Lunar</image:title>
       <image:caption>Pin de Turnstile (Hardcore Punk) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://triquetalunar.com/pines/twenty-one-pilots.png</image:loc>
+      <image:title>Pin de Twenty One Pilots | Triqueta Lunar</image:title>
+      <image:caption>Pin de Twenty One Pilots (Alternative Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://triquetalunar.com/pines/Twisted-Sister.png</image:loc>
@@ -3158,6 +3268,11 @@
       <image:caption>Pin de Xandria (Symphonic Metal) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://triquetalunar.com/pines/Yes.png</image:loc>
+      <image:title>Pin de Yes | Triqueta Lunar</image:title>
+      <image:caption>Pin de Yes (Progressive Rock) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://triquetalunar.com/pines/Zo%C3%A9.png</image:loc>
       <image:title>Pin de Zoé | Triqueta Lunar</image:title>
       <image:caption>Pin de Zoé (Rock en Español) con corte láser e impresión UV. Envíos desde Bogotá a toda Colombia.</image:caption>
@@ -3170,19 +3285,19 @@
   </url>
   <url>
     <loc>https://triquetalunar.com/llaveros.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://triquetalunar.com/picks.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://triquetalunar.com/stickers.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

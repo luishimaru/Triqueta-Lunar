@@ -3153,6 +3153,121 @@
     "banda": "Zoé",
     "imagen": "Zoé.png",
     "categoria": "Rock en Español"
+  },
+  {
+    "banda": "Anthrax NOT",
+    "imagen": "Anthrax-Not.png",
+    "categoria": "Thrash Metal"
+  },
+  {
+    "banda": "Babymetal",
+    "imagen": "Baby-Metal.png",
+    "categoria": "Kawaii Metal"
+  },
+  {
+    "banda": "Boston",
+    "imagen": "Boston.png",
+    "categoria": "Classic Rock"
+  },
+  {
+    "banda": "Brutal Pig",
+    "imagen": "Brutal-pig.png",
+    "categoria": "Death Metal / Grindcore"
+  },
+  {
+    "banda": "Deftones",
+    "imagen": "Deftones.png",
+    "categoria": "Alternative Metal"
+  },
+  {
+    "banda": "Dream Theater",
+    "imagen": "Dream-Theater.png",
+    "categoria": "Progressive Metal"
+  },
+  {
+    "banda": "Extreme",
+    "imagen": "Extreme.png",
+    "categoria": "Hard Rock"
+  },
+  {
+    "banda": "Fleetwood Mac",
+    "imagen": "Fleetwood-Mac.png",
+    "categoria": "Classic Rock"
+  },
+  {
+    "banda": "Genesis",
+    "imagen": "Genesis.png",
+    "categoria": "Progressive Rock"
+  },
+  {
+    "banda": "Heart",
+    "imagen": "Heart.png",
+    "categoria": "Hard Rock"
+  },
+  {
+    "banda": "Jethro Tull",
+    "imagen": "Jethro-Tull.png",
+    "categoria": "Progressive Rock"
+  },
+  {
+    "banda": "Joy Division",
+    "imagen": "Joy-Division.png",
+    "categoria": "Post-Punk"
+  },
+  {
+    "banda": "Ladybaby",
+    "imagen": "lady-baby.png",
+    "categoria": "Kawaii Metal"
+  },
+  {
+    "banda": "MxPx",
+    "imagen": "Mxpx.png",
+    "categoria": "Pop Punk"
+  },
+  {
+    "banda": "Oasis",
+    "imagen": "Oasis.png",
+    "categoria": "Alternative Rock"
+  },
+  {
+    "banda": "Pink Floyd - The Wall",
+    "imagen": "Pink-Floyd-The-Wall.png",
+    "categoria": "Progressive Rock"
+  },
+  {
+    "banda": "Sarcófago",
+    "imagen": "Sarcofago.png",
+    "categoria": "Black/Death Metal"
+  },
+  {
+    "banda": "Six Feet Under",
+    "imagen": "Six-feet-under.png",
+    "categoria": "Death Metal"
+  },
+  {
+    "banda": "Survivor",
+    "imagen": "Survivor.png",
+    "categoria": "Hard Rock"
+  },
+  {
+    "banda": "The Police",
+    "imagen": "The-Police.png",
+    "categoria": "Classic Rock"
+  },
+  {
+    "banda": "Toto",
+    "imagen": "Toto.png",
+    "categoria": "Classic Rock"
+  },
+  {
+    "banda": "Twenty One Pilots",
+    "imagen": "twenty-one-pilots.png",
+    "categoria": "Alternative Rock"
+  },
+  {
+    "banda": "Yes",
+    "imagen": "Yes.png",
+    "categoria": "Progressive Rock"
   }
 
 ]
