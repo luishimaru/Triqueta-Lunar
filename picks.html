@@ -257,8 +257,11 @@
                 genreFilter.appendChild(option);
             });
 
-            marcarBotonActivo(letraSeleccionada);
-            filtrarPorLetra(letraSeleccionada);
+            // Si el enlace trae un filtro (?buscar=, ?genero=, ?letra=) se aplica ese
+            if (!(window.aplicarFiltroDesdeURL && aplicarFiltroDesdeURL())) {
+                marcarBotonActivo(letraSeleccionada);
+                filtrarPorLetra(letraSeleccionada);
+            }
         });
 
     function actualizarPaginacion() {
@@ -325,6 +328,8 @@
         document.getElementById('cartSidebar').classList.add('open');
     }
 
+    // Ignora mayúsculas, tildes, espacios y símbolos: "iron maiden" encuentra "IronMaiden_Trooper"
+    function normalizarTexto(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
     function filtrarPorLetra(letra) {
         letraSeleccionada = letra;
         searchInput.value = ''; genreFilter.value = 'TODOS'; paginaActual = 1; 
@@ -332,7 +337,7 @@
         actualizarPaginacion();
     }
     
-    searchInput.addEventListener('input', (e) => { genreFilter.value = 'TODOS'; const termino = e.target.value.toLowerCase(); if (termino === '') { filtrarPorLetra(letraSeleccionada); return; } letterBtns.forEach(b => b.classList.remove('active')); listaFiltroActual = pines.filter(pin => pin.banda.toLowerCase().includes(termino)); paginaActual = 1; actualizarPaginacion(); });
+    searchInput.addEventListener('input', (e) => { genreFilter.value = 'TODOS'; const termino = e.target.value.toLowerCase(); if (termino === '') { filtrarPorLetra(letraSeleccionada); return; } letterBtns.forEach(b => b.classList.remove('active')); const terminoNorm = normalizarTexto(termino); listaFiltroActual = pines.filter(pin => normalizarTexto(pin.banda).includes(terminoNorm)); paginaActual = 1; actualizarPaginacion(); });
     genreFilter.addEventListener('change', (e) => { const genero = e.target.value; searchInput.value = ''; paginaActual = 1; if (genero === 'TODOS') { marcarBotonActivo('NUEVOS'); filtrarPorLetra('NUEVOS'); } else { marcarBotonActivo(''); listaFiltroActual = pines.filter(pin => pin.macroCategorias.includes(genero)); actualizarPaginacion(); }});
     letterBtns.forEach(btn => { btn.addEventListener('click', (e) => { const letra = e.target.innerText; marcarBotonActivo(letra); filtrarPorLetra(letra); });});
     function marcarBotonActivo(letra) { letterBtns.forEach(btn => { if (btn.innerText === letra) btn.classList.add('active'); else btn.classList.remove('active'); });}
@@ -350,5 +355,6 @@
         else contenedor.scrollLeft -= cantidadDesplazamiento;
     }
 </script>
+<script src="compartir-filtro.js"></script>
 </body>
 </html>
