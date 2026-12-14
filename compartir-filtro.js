@@ -8,7 +8,9 @@
 //
 // Además mantiene la barra de direcciones sincronizada con el filtro
 // activo y añade un botón "Compartir esta búsqueda" para copiar o
-// enviar el enlace (WhatsApp, Instagram, etc.).
+// enviar el enlace (WhatsApp, Instagram, etc.). Si la búsqueda es una
+// banda, se comparte su página de ver/ para que WhatsApp muestre un
+// collage con sus diseños como miniatura.
 //
 // Requiere que la página defina: #searchInput, #genreFilter,
 // .letter-btn y .tools-panel. Debe cargarse DESPUÉS del script del
@@ -111,10 +113,37 @@
         }
     }
 
+    // ---------- Enlaces con miniatura (collage) por banda ----------
+    // ver/indice.json lo genera herramientas/generar_vistas_previas.py.
+    // Se carga desde el inicio para que al tocar "Compartir" ya esté listo
+    // (el celular solo abre el menú de compartir justo tras el toque).
+    let indiceBandas = null;
+    if (nombresCatalogo[pagina]) {
+        fetch('ver/indice.json')
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => { indiceBandas = d; })
+            .catch(() => {});
+    }
+
+    function enlaceDeBanda() {
+        if (!indiceBandas || !nombresCatalogo[pagina]) return null;
+        const termino = searchInput.value.trim();
+        if (!termino || typeof normalizarTexto !== 'function') return null;
+        const bandas = indiceBandas.bandas || [];
+        let banda = bandas.find(b => b.k === normalizarTexto(termino));
+        // Si la búsqueda no es un nombre exacto ("maiden") pero muestra los
+        // mismos diseños que una banda, se usa el enlace de esa banda.
+        if (!banda && typeof listaFiltroActual !== 'undefined' && listaFiltroActual.length) {
+            const actuales = listaFiltroActual.map(p => p.imagen).sort().join('|');
+            banda = bandas.find(b => b.i.join('|') === actuales);
+        }
+        return banda ? new URL(`ver/${pagina}/${banda.s}.html`, location.href).toString() : null;
+    }
+
     btnCompartir.addEventListener('click', async () => {
         const filtro = filtroActual();
         if (!filtro) return;
-        const url = construirURL(filtro);
+        const url = enlaceDeBanda() || construirURL(filtro);
         const mensaje = `🤘 Mira los ${nombreCatalogo} de ${filtro.texto} que tenemos en Triqueta Lunar:`;
 
         // En celular abre el menú nativo (WhatsApp, Instagram...)

@@ -1,0 +1,48 @@
+# Regenera los collages y páginas de ver/ (miniaturas de WhatsApp por banda)
+# cada vez que cambian los pines. Hace commit solo si algo cambió.
+name: Vistas previas por banda
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pines.json'
+      - 'pines/**'
+      - 'logo.png'
+      - 'herramientas/generar_vistas_previas.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vistas-previas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generar collages y páginas
+        run: |
+          pip install --quiet pillow
+          python3 herramientas/generar_vistas_previas.py
+
+      - name: Guardar cambios
+        run: |
+          git add ver
+          if git diff --cached --quiet; then
+            echo "Sin cambios en las vistas previas"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar vistas previas por banda"
+          git pull --rebase origin main
+          git push
