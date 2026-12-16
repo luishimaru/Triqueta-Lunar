@@ -55,7 +55,9 @@ function mostrarAvisoAnadido(nombre, cantidad) {
         });
     }
     const nom = String(nombre).replace(/</g, '&lt;');
-    aviso.querySelector('.aviso-texto').innerHTML = `Añadido: ${nom}<small>${cantidad > 1 ? cantidad + ' en tu pedido' : 'Ya está en tu pedido'}</small>`;
+    const sug = sugerenciaDeAhorro();
+    aviso.querySelector('.aviso-texto').innerHTML = `Añadido: ${nom}<small>${cantidad > 1 ? cantidad + ' en tu pedido' : 'Ya está en tu pedido'}</small>` +
+        (sug ? `<small style="color: #ffb74d;">💡 ${sug.corto}</small>` : '');
     aviso.classList.add('visible');
     clearTimeout(avisoTimer);
     avisoTimer = setTimeout(() => aviso.classList.remove('visible'), 2800);
@@ -113,6 +115,45 @@ function aplicarDescuentosEspeciales() {
         }
     }
     guardarCarrito();
+}
+
+// === AVISO DE AHORRO: cuánto falta para el siguiente precio por cantidad ===
+// Debe coincidir con los escalones de aplicarDescuentosEspeciales().
+const ESCALONES_PRECIO = {
+    'Pin':        { base: 10000, unidad: ['pin', 'pines'],         escalones: [{ n: 6, precio: 8000, nombre: 'media docena' }, { n: 12, precio: 7000, nombre: 'la docena' }] },
+    'Llavero':    { base: 15000, unidad: ['llavero', 'llaveros'],  escalones: [{ n: 6, precio: 10000, nombre: 'media docena' }, { n: 12, precio: 9000, nombre: 'la docena' }] },
+    'Aretes':     { base: 5000,  unidad: ['par de aretes', 'pares de aretes'], escalones: [{ n: 12, precio: 3000, nombre: 'la docena' }] },
+    'Pick (Púa)': { base: 5000,  unidad: ['pick', 'picks'],        escalones: [{ n: 12, precio: 25000 / 12, nombre: 'la docena' }] },
+};
+const MAX_FALTANTES_AVISO = 4; // solo avisamos cuando faltan pocas unidades
+
+function sugerenciaDeAhorro() {
+    const totales = {};
+    for (const id in carrito) {
+        const t = carrito[id].tipo;
+        if (ESCALONES_PRECIO[t]) totales[t] = (totales[t] || 0) + carrito[id].cantidad;
+    }
+    let mejor = null;
+    for (const tipo in totales) {
+        const cfg = ESCALONES_PRECIO[tipo], cant = totales[tipo];
+        const siguiente = cfg.escalones.find(e => e.n > cant);
+        if (!siguiente) continue;
+        const falta = siguiente.n - cant;
+        if (falta > MAX_FALTANTES_AVISO) continue;
+        const alcanzado = cfg.escalones.filter(e => e.n <= cant).pop();
+        const precioAhora = alcanzado ? alcanzado.precio : cfg.base;
+        const ahorro = Math.round(cant * precioAhora - (cant + falta) * siguiente.precio); // >0: pagas menos con más unidades
+        const fmt = v => '$' + Math.round(v).toLocaleString('es-CO');
+        const unidad = cfg.unidad[falta === 1 ? 0 : 1];
+        const sug = {
+            tipo, falta,
+            corto: `Añade ${falta} más y llévate ${siguiente.nombre}: ${fmt(siguiente.precio)} c/u`,
+            largo: `Te ${falta === 1 ? 'falta' : 'faltan'} ${falta} ${unidad} para el precio de ${siguiente.nombre}: cada uno baja de ${fmt(precioAhora)} a ${fmt(siguiente.precio)}.` +
+                   (ahorro > 0 ? ` ¡Pagarías ${fmt(ahorro)} menos que ahora!` : ''),
+        };
+        if (!mejor || falta < mejor.falta) mejor = sug;
+    }
+    return mejor;
 }
 
 function calcularTotal() {
@@ -196,6 +237,24 @@ function actualizarCarritoUI() {
         promoSurtidaMsg.style.display = "none";
     }
     
+    // Aviso de ahorro: cuánto falta para el siguiente precio por cantidad
+    let ahorroMsg = document.getElementById('cartAhorroMsg');
+    if (!ahorroMsg) {
+        ahorroMsg = document.createElement('button');
+        ahorroMsg.id = 'cartAhorroMsg';
+        ahorroMsg.type = 'button';
+        ahorroMsg.style = "display: none; width: 100%; background: rgba(255,183,77,.1); color: #ffb74d; border: 1px dashed #ffb74d; border-radius: 8px; padding: 10px 12px; margin-bottom: 15px; font-size: .9rem; line-height: 1.35; text-align: center; font-family: 'Oswald', sans-serif; letter-spacing: .3px; cursor: pointer;";
+        ahorroMsg.addEventListener('click', () => document.getElementById('cartSidebar')?.classList.remove('open'));
+        promoSurtidaMsg.parentElement.insertBefore(ahorroMsg, promoSurtidaMsg.nextSibling);
+    }
+    const sugerencia = sugerenciaDeAhorro();
+    if (sugerencia) {
+        ahorroMsg.innerHTML = `💡 ${sugerencia.largo}<br><span style="text-decoration: underline;">Seguir comprando</span>`;
+        ahorroMsg.style.display = 'block';
+    } else {
+        ahorroMsg.style.display = 'none';
+    }
+
     document.getElementById('cartTotalItems').innerText = `(${totalItems} arts.)`;
     totalElement.innerText = "$" + totalCosto.toLocaleString('es-CO') + " COP";
 }
