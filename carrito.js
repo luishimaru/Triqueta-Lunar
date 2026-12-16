@@ -256,6 +256,7 @@ function actualizarCarritoUI() {
     }
 
     document.getElementById('cartTotalItems').innerText = `(${totalItems} arts.)`;
+    if (typeof actualizarEnvioUI === 'function') actualizarEnvioUI();
     totalElement.innerText = "$" + totalCosto.toLocaleString('es-CO') + " COP";
 }
 
@@ -267,7 +268,14 @@ function finalizarCompra() {
         mensaje += `- ${item.cantidad}x [${item.tipo}] ${item.banda}\n`;
     }
     let totalCosto = calcularTotal();
-    mensaje += `\n*TOTAL: $${totalCosto.toLocaleString('es-CO')} COP* (Sin envío)\n\nPor favor indíquenme el valor del envío y los datos para transferir. ¡Gracias!`;
+    const envio = envioSeleccionado();
+    const metodoPago = ENVIOS && ENVIOS.pago ? ENVIOS.pago.metodo : null;
+    if (envio) {
+        mensaje += `\nCiudad de envío: ${envio.nombre}\nEnvío estimado (${ENVIOS.transportadora}): $${envio.precio.toLocaleString('es-CO')} COP\n`;
+        mensaje += `*TOTAL CON ENVÍO ESTIMADO: $${(totalCosto + envio.precio).toLocaleString('es-CO')} COP*\n\nPor favor confírmenme el envío y el total para pagar${metodoPago ? ' por ' + metodoPago : ''}. ¡Gracias!`;
+    } else {
+        mensaje += `\n*TOTAL: $${totalCosto.toLocaleString('es-CO')} COP* (Sin envío)\n\nPor favor indíquenme el valor del envío${metodoPago ? '. Pagaré por ' + metodoPago : ' y los datos para pagar'}. ¡Gracias!`;
+    }
     window.open(`https://wa.me/573125935222?text=${encodeURIComponent(mensaje)}`, '_blank');
 }
 
@@ -374,6 +382,89 @@ document.addEventListener("DOMContentLoaded", () => {
         elementos.sort(() => Math.random() - 0.5);
         elementos.forEach(el => galeria.appendChild(el));
     });
+});
+
+// === ENVÍOS, TIEMPOS Y PAGO: todo sale de envios.json ===
+// Para cambiar tarifas, tiempos o la llave de pago basta con editar envios.json.
+let ENVIOS = null;
+const fmtCOP = v => '$' + Math.round(v).toLocaleString('es-CO');
+
+function opcionesDeEnvio() {
+    if (!ENVIOS) return [];
+    const lista = (ENVIOS.ciudades || []).filter(c => typeof c.precio === 'number');
+    if (ENVIOS.ciudadPorDefecto && typeof ENVIOS.ciudadPorDefecto.precio === 'number') lista.push(ENVIOS.ciudadPorDefecto);
+    return lista;
+}
+
+function envioSeleccionado() {
+    const nombre = localStorage.getItem('triquetaCiudad');
+    return opcionesDeEnvio().find(c => c.nombre === nombre) || null;
+}
+
+function actualizarEnvioUI() {
+    if (!ENVIOS) return;
+    const envio = envioSeleccionado();
+    const nota = document.getElementById('cartNotaEnvio');
+    const detalle = document.getElementById('cartEnvioDetalle');
+    if (nota) {
+        nota.style.display = envio ? 'none' : '';
+        nota.textContent = `Sin envío (${ENVIOS.transportadora}, ${ENVIOS.tiempo}): te confirmamos el valor por WhatsApp`;
+    }
+    if (detalle) {
+        if (envio && Object.keys(carrito).length) {
+            detalle.innerHTML = `Envío a ${envio.nombre} (${ENVIOS.transportadora}, ${ENVIOS.tiempo}): <strong>${fmtCOP(envio.precio)}</strong><br>` +
+                `Total con envío estimado: <strong style="color:#fff;">${fmtCOP(calcularTotal() + envio.precio)} COP</strong>`;
+            detalle.style.display = 'block';
+        } else {
+            detalle.style.display = 'none';
+        }
+    }
+}
+
+function prepararEnvios() {
+    if (!ENVIOS) return;
+    const pie = document.getElementById('footerEnvios');
+    if (pie) {
+        pie.textContent = `Envíos con ${ENVIOS.transportadora} · ${ENVIOS.tiempo} · Pago por ${ENVIOS.pago.metodo}`;
+        pie.style.display = 'block';
+    }
+    const notaFinal = document.querySelector('.cart-nota-final');
+    if (notaFinal && ENVIOS.pago) {
+        notaFinal.textContent = `Se abre WhatsApp con tu pedido ya escrito y ahí confirmamos el envío. El pago es por ${ENVIOS.pago.metodo} (llave ${ENVIOS.pago.llave}) cuando confirmemos. Todavía no pagas nada.`;
+    }
+    const opciones = opcionesDeEnvio();
+    const totalLinea = document.getElementById('cartTotal')?.parentElement;
+    if (opciones.length && totalLinea && !document.getElementById('cartCiudad')) {
+        const caja = document.createElement('div');
+        caja.style = 'margin-bottom: 14px;';
+        caja.innerHTML = `
+            <label for="cartCiudad" style="display:block; font-family:'Oswald',sans-serif; font-size:.85rem; letter-spacing:.5px; color:#bbb; margin-bottom:6px;">CIUDAD DE ENVÍO (opcional)</label>
+            <select id="cartCiudad" style="width:100%; min-height:44px; background:#161010; color:#fff; border:1px solid #882222; border-radius:6px; padding:8px 10px; font-size:1rem;">
+                <option value="">Calcular mi envío…</option>
+                ${opciones.map(c => `<option value="${c.nombre}">${c.nombre}</option>`).join('')}
+            </select>
+            <p id="cartEnvioDetalle" style="display:none; font-size:.85rem; color:#ffb74d; margin-top:8px; line-height:1.4;"></p>`;
+        totalLinea.parentElement.insertBefore(caja, totalLinea);
+        const sel = caja.querySelector('select');
+        sel.value = localStorage.getItem('triquetaCiudad') || '';
+        sel.addEventListener('change', () => {
+            if (sel.value) localStorage.setItem('triquetaCiudad', sel.value); else localStorage.removeItem('triquetaCiudad');
+            actualizarEnvioUI();
+        });
+    }
+    actualizarEnvioUI();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('envios.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(datos => {
+            ENVIOS = datos;
+            // El carrito vive en footer.html, que se inyecta de forma asíncrona: esperamos a que exista
+            const intentar = (n) => document.getElementById('cartTotal') || n <= 0 ? prepararEnvios() : setTimeout(() => intentar(n - 1), 200);
+            intentar(25);
+        })
+        .catch(() => { /* sin envios.json el carrito funciona igual, con el texto genérico */ });
 });
 
 // === WIDGET FLOTANTE DE REDES SOCIALES ===

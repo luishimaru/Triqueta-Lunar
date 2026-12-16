@@ -1,0 +1,16 @@
+{
+  "_ayuda": "Para cambiar un precio de envío, edita solo el número 'precio' (en pesos, sin puntos). Un precio en null hace que esa ciudad no se muestre. La ciudad 'ciudadPorDefecto' se usa para el resto del país. Cambia 'actualizado' cuando modifiques tarifas.",
+  "actualizado": "2026-12-16",
+  "transportadora": "Interrapidísimo",
+  "tiempo": "2 a 4 días hábiles",
+  "pago": { "metodo": "Bre-B", "llave": "0093123524" },
+  "ciudades": [
+    { "nombre": "Bogotá", "precio": null },
+    { "nombre": "Medellín", "precio": null },
+    { "nombre": "Cali", "precio": null },
+    { "nombre": "Barranquilla", "precio": null },
+    { "nombre": "Cartagena", "precio": null },
+    { "nombre": "Bucaramanga", "precio": null }
+  ],
+  "ciudadPorDefecto": { "nombre": "Otras ciudades", "precio": null }
+}
