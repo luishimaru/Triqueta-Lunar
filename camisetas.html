@@ -186,7 +186,7 @@
             <div class="camisetas-card custom-card">
                 <div class="card-slider" id="slider-custom">
                     <!-- Recuerda guardar esta imagen en la carpeta correspondiente -->
-                    <img id="img-custom" src="camisetas/1.png" alt="Camiseta Personalizada" onclick="ampliarImagen('custom')" onerror="this.src='logo.png'">
+                    <img id="img-custom" src="camisetas/1.webp" alt="Camiseta Personalizada" onclick="ampliarImagen('custom')" onerror="this.src='logo.png'">
                 </div>
                 <div class="card-info">
                     <div>
@@ -222,7 +222,7 @@
     <div class="lightbox-modal" id="lightboxModal" onclick="cerrarLightbox(event)">
         <button class="lightbox-close" onclick="cerrarLightbox(event)">&times;</button>
         <button class="lightbox-btn lightbox-prev" onclick="cambiarFotoLightbox(-1, event)">&#10094;</button>
-        <img class="lightbox-content" id="lightboxImg" src="" alt="Ampliación">
+        <img class="lightbox-content" id="lightboxImg" alt="Ampliación">
         <button class="lightbox-btn lightbox-next" onclick="cambiarFotoLightbox(1, event)">&#10095;</button>
     </div>
 
@@ -239,7 +239,7 @@
             tipo: 'frontal',
             precio: PRECIO_FRONTAL,
             fotos: [
-                "camisetas/1.png"
+                "camisetas/1.webp"
             ],
             fotoActual: 0
         };

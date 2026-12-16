@@ -221,9 +221,9 @@ document.addEventListener("DOMContentLoaded", () => {
         
         <div class="lightbox-unv" id="lb-unv-modal">
             <button class="lightbox-unv-close" id="lb-unv-close">&times;</button>
-            <img class="lightbox-unv-content" id="lb-unv-img" src="" alt="Ampliación">
+            <img class="lightbox-unv-content" id="lb-unv-img" alt="Ampliación">
             <!-- Nueva etiqueta exclusiva para reproducir videos -->
-            <video class="lightbox-unv-content" id="lb-unv-video" src="" controls autoplay loop playsinline></video>
+            <video class="lightbox-unv-content" id="lb-unv-video" controls autoplay loop playsinline></video>
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', lightboxHTML);
@@ -317,6 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 transform: translateY(-3px) scale(1.1);
             }
             .fsw-close {
+                min-width: 36px; min-height: 36px; justify-content: center;
                 background: none;
                 border: none;
                 color: rgba(255, 255, 255, 0.6);

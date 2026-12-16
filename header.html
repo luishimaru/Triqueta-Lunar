@@ -35,6 +35,12 @@
         background: #882222;
     }
     .nav-link i { margin-right: 5px; }
+
+    @media (max-width: 768px) {
+        .nav-container { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .nav-container::-webkit-scrollbar { display: none; }
+        .nav-link { white-space: nowrap; flex: 0 0 auto; padding: 10px 12px; font-size: 1rem; }
+    }
 </style>
 
 <nav class="main-nav">

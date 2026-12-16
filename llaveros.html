@@ -343,7 +343,7 @@
 
     function agregarPromoPersonalizada() {
         // Docena x1 modelo: 12 llaveros idénticos por $48.000
-        agregarAlCarrito('Diseño Personalizado', 'https://via.placeholder.com/200x200/882222/ffffff?text=Tu+Logo', 'Llavero', 48000 / 12, 'url');
+        agregarAlCarrito('Diseño Personalizado', './logo.png', 'Llavero', 48000 / 12, 'url');
         carrito['Diseño Personalizado - Llavero'].cantidad = 12; // Forzamos 12
         guardarCarrito(); actualizarCarritoUI(); document.getElementById('cartSidebar').classList.add('open');
     }
