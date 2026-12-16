@@ -35,20 +35,6 @@
         background: #882222;
     }
     .nav-link i { margin-right: 5px; }
-
-    @media (max-width: 768px) {
-        .nav-container { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-        .nav-container::-webkit-scrollbar { display: none; }
-    /* Resplandor en el borde que indica que hay más opciones; se oculta al llegar al extremo */
-    .nav-container {
-        background:
-            linear-gradient(to right, #0a0a0a 30%, rgba(10,10,10,0)) left center / 36px 100% no-repeat local,
-            linear-gradient(to left, #0a0a0a 30%, rgba(10,10,10,0)) right center / 36px 100% no-repeat local,
-            linear-gradient(to right, rgba(210,55,55,1), rgba(210,55,55,0)) left center / 34px 100% no-repeat scroll,
-            linear-gradient(to left, rgba(210,55,55,1), rgba(210,55,55,0)) right center / 34px 100% no-repeat scroll;
-    }
-        .nav-link { white-space: nowrap; flex: 0 0 auto; padding: 10px 12px; font-size: 1rem; }
-    }
 </style>
 
 <nav class="main-nav">

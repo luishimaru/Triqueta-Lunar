@@ -183,20 +183,6 @@
 
         .nav-link i { margin-right: 5px; }
 
-    @media (max-width: 768px) {
-        .nav-container { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-        .nav-container::-webkit-scrollbar { display: none; }
-        /* Resplandor en el borde que indica que hay más opciones; se oculta al llegar al extremo */
-        .nav-container {
-            background:
-                linear-gradient(to right, #0a0a0a 30%, rgba(10,10,10,0)) left center / 36px 100% no-repeat local,
-                linear-gradient(to left, #0a0a0a 30%, rgba(10,10,10,0)) right center / 36px 100% no-repeat local,
-                linear-gradient(to right, rgba(210,55,55,1), rgba(210,55,55,0)) left center / 34px 100% no-repeat scroll,
-                linear-gradient(to left, rgba(210,55,55,1), rgba(210,55,55,0)) right center / 34px 100% no-repeat scroll;
-        }
-        .nav-link { white-space: nowrap; flex: 0 0 auto; padding: 10px 12px; font-size: 1rem; }
-    }
-
         /* --- FONDO ANIMADO --- */
         .smoke-container {
             position: fixed;
@@ -405,25 +391,25 @@
                 <div class="carousel" data-speed="3200">
                     <!-- AUTO-FOTOS index:pines START -->
                     <img src="fotos_reales/pines/1.webp" class="active" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/2.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/3.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/4.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/5.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/6.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/7.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/8.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/9.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/10.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/11.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/12.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/13.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/14.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/15.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/16.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/17.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/18.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/19.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/pines/20.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/2.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/3.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/4.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/5.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/6.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/7.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/8.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/9.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/10.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/11.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/12.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/13.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/14.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/15.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/16.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/17.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/18.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/19.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/pines/20.webp" alt="Pines de bandas de rock y metal en Bogotá | Triqueta Lunar">
                     <!-- AUTO-FOTOS index:pines END -->
                 </div>
                 <div class="category-info">
@@ -437,14 +423,14 @@
                 <div class="carousel" data-speed="3200">
                     <!-- AUTO-FOTOS index:picks START -->
                     <img src="fotos_reales/picks/1.webp" class="active" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/2.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/3.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/4.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/5.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/6.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/7.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/8.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/picks/9.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/2.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/3.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/4.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/5.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/6.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/7.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/8.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/picks/9.webp" alt="Picks, púas y plumillas para guitarra personalizadas | Triqueta Lunar">
                     <!-- AUTO-FOTOS index:picks END -->
                 </div>
                 <div class="category-info">
@@ -458,14 +444,14 @@
                 <div class="carousel" data-speed="2900">
                     <!-- AUTO-FOTOS index:stickers START -->
                     <img src="fotos_reales/stickers/1.webp" class="foto-real active" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/2.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/3.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/4.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/5.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/6.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/7.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/8.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/stickers/9.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/2.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/3.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/4.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/5.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/6.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/7.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/8.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/stickers/9.webp" class="foto-real" alt="Stickers UV DTF de rock y metal | Triqueta Lunar">
                     <!-- AUTO-FOTOS index:stickers END -->
                 </div>
                 <div class="category-info">
@@ -479,17 +465,17 @@
                 <div class="carousel" data-speed="3100">
                     <!-- AUTO-FOTOS index:llaveros START -->
                     <img src="fotos_reales/llaveros/1.webp" class="active" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/2.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/3.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/4.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/5.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/6.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/7.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/8.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/9.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/10.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/11.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/llaveros/12.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/2.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/3.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/4.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/5.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/6.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/7.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/8.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/9.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/10.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/11.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/llaveros/12.webp" alt="Llaveros de bandas de rock y metal | Triqueta Lunar">
                     <!-- AUTO-FOTOS index:llaveros END -->
                 </div>
                 <div class="category-info">
@@ -536,11 +522,11 @@
                 <div class="carousel" data-speed="3500">
                     <!-- AUTO-FOTOS index:camisetas START -->
                     <img src="fotos_reales/camisetas/1.webp" class="active" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/camisetas/2.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/camisetas/3.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/camisetas/4.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/camisetas/5.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
-                    <img loading="lazy" src="fotos_reales/camisetas/6.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/camisetas/2.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/camisetas/3.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/camisetas/4.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/camisetas/5.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
+                    <img loading="lazy" data-src="fotos_reales/camisetas/6.webp" alt="Camisetas de rock y metal estampadas en DTF | Triqueta Lunar">
                     <!-- AUTO-FOTOS index:camisetas END -->
                 </div>
                 <div class="category-info">
@@ -553,8 +539,8 @@
             <a href="decoraciones.html" class="category-card">
                 <div class="carousel" data-speed="3600">
                     <img src="fotos_reales/decoraciones/1.png" class="active" alt="Decoración de Pared">
-                    <img loading="lazy" src="fotos_reales/decoraciones/2.png" alt="Decoración de Pared">
-                    <img loading="lazy" src="fotos_reales/decoraciones/3.png" alt="Decoración de Pared">
+                    <img loading="lazy" data-src="fotos_reales/decoraciones/2.png" alt="Decoración de Pared">
+                    <img loading="lazy" data-src="fotos_reales/decoraciones/3.png" alt="Decoración de Pared">
                 </div>
                 <div class="category-info">
                     <h2>Decoración de Pared</h2>
@@ -612,17 +598,31 @@
                     });
                     
                     // 3. Hacemos visible SOLO a la primera imagen que quedó de la mezcla
+                    const cargar = img => { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+                    cargar(images[0]);
+                    cargar(images[1]);
                     images[0].classList.add('active');
 
-                    // 4. Iniciamos el ciclo de rotación
+                    // 4. La rotación empieza cuando el carrusel se ve en pantalla;
+                    //    cada foto se descarga solo cuando le toca (la siguiente se precarga)
                     let currentIndex = 0;
                     const speed = parseInt(carousel.getAttribute('data-speed')) || 3000;
-
-                    setInterval(() => {
+                    const rotar = () => {
                         images[currentIndex].classList.remove('active');
                         currentIndex = (currentIndex + 1) % images.length;
+                        cargar(images[currentIndex]);
+                        cargar(images[(currentIndex + 1) % images.length]);
                         images[currentIndex].classList.add('active');
-                    }, speed);
+                    };
+                    const iniciar = () => setInterval(rotar, speed);
+                    if ('IntersectionObserver' in window) {
+                        const observador = new IntersectionObserver((entradas) => {
+                            if (entradas.some(e => e.isIntersecting)) { observador.disconnect(); iniciar(); }
+                        }, { rootMargin: '200px' });
+                        observador.observe(carousel);
+                    } else {
+                        iniciar();
+                    }
                 }
             });
         });
