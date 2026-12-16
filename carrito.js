@@ -209,6 +209,16 @@ function actualizarCarritoUI() {
         `;
     }
 
+    if (totalItems === 0) {
+        container.innerHTML = `
+            <div id="cartVacio" style="text-align:center; padding:40px 10px; color:#bbb; font-family:'Oswald',sans-serif; letter-spacing:.5px; line-height:1.5;">
+                <div style="font-size:2.2rem; margin-bottom:10px;">🛒</div>
+                <div style="font-size:1.1rem; color:#fff; margin-bottom:6px;">Tu pedido está vacío</div>
+                <div style="font-size:.95rem; margin-bottom:18px;">Elige tus pines, picks u otros productos y añádelos aquí.</div>
+                <button type="button" onclick="document.getElementById('cartSidebar').classList.remove('open')" style="background:#882222; color:#fff; border:none; border-radius:6px; min-height:44px; padding:10px 22px; font-family:'Oswald',sans-serif; font-size:1rem; letter-spacing:1px; cursor:pointer;">SEGUIR COMPRANDO</button>
+            </div>`;
+    }
+
     badge.innerText = totalItems;
     let totalCosto = calcularTotal();
     
@@ -260,7 +270,12 @@ function actualizarCarritoUI() {
 }
 
 function finalizarCompra() {
-    if (Object.keys(carrito).length === 0) { alert("Tu pedido está vacío."); return; }
+    if (Object.keys(carrito).length === 0) {
+        // Sin cuadro del navegador: el carrito ya muestra "Tu pedido está vacío"; solo lo hacemos vibrar
+        const vacio = document.getElementById('cartVacio');
+        if (vacio && vacio.animate) vacio.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }], { duration: 350 });
+        return;
+    }
     let mensaje = "¡Hola Triqueta Lunar! Quiero confirmar mi pedido:\n\n";
     for (let id in carrito) {
         let item = carrito[id];
