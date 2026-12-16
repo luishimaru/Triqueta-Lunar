@@ -183,7 +183,10 @@ document.addEventListener("DOMContentLoaded", () => {
             else if (rutaActual.includes('index')) idBoton = 'nav-inicio';
             let botonActivo = document.getElementById(idBoton);
             if (botonActivo) botonActivo.classList.add('active');
+            pistaMenuDeslizable();
         }).catch(err => console.error('Error cargando header:', err));
+    } else {
+        pistaMenuDeslizable();
     }
 
     const footerPlaceholder = document.getElementById('global-footer');
@@ -356,3 +359,21 @@ document.addEventListener("DOMContentLoaded", () => {
     
     document.body.insertAdjacentHTML('beforeend', socialWidgetHTML);
 });
+
+// En celular el menú se desliza: lo mostramos con un pequeño movimiento (una vez por sesión)
+// y dejamos a la vista la opción de la página actual.
+function pistaMenuDeslizable() {
+    const nav = document.querySelector('.nav-container');
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 4) return;
+    const activo = nav.querySelector('.nav-link.active');
+    if (activo && activo.getBoundingClientRect().right > nav.getBoundingClientRect().right - 8) {
+        nav.scrollTo({ left: activo.offsetLeft - nav.clientWidth / 2 + activo.clientWidth / 2 });
+        return;
+    }
+    if (sessionStorage.getItem('menuPistaVista') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sessionStorage.setItem('menuPistaVista', '1');
+    setTimeout(() => {
+        nav.scrollTo({ left: 70, behavior: 'smooth' });
+        setTimeout(() => nav.scrollTo({ left: 0, behavior: 'smooth' }), 800);
+    }, 900);
+}
