@@ -127,3 +127,14 @@ body::after {
 .add-to-cart-btn-final:hover { transform: translate(-1px, -1px) !important; box-shadow: 7px 7px 0 var(--rojo); }
 .add-to-cart-btn-final:active { transform: translate(5px, 5px) !important; box-shadow: 0 0 0 var(--rojo); }
 .floating-cart { border: 3px solid #050505 !important; box-shadow: 0 0 0 3px var(--rojo), 0 6px 16px rgba(0, 0, 0, .8) !important; }
+
+/* Carrito en móvil: 100vh incluye la zona tapada por la barra inferior de Chrome.
+   Anclarlo arriba y abajo (en vez de usar altura fija) lo ajusta a la zona visible. */
+.cart-sidebar {
+    top: 0 !important;
+    bottom: 0 !important;
+    height: auto !important;
+    max-height: 100dvh;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#cartItemsContainer { min-height: 0; }
