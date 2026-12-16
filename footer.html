@@ -12,6 +12,8 @@
     
     .cart-sidebar { position: fixed; top: 0; right: -100%; width: 350px; max-width: 100vw; height: 100vh; background: #111; border-left: 1px solid #333; z-index: 2500; transition: right 0.4s ease; padding: 20px; display: flex; flex-direction: column; }
     .cart-sidebar.open { right: 0; }
+    /* En pantallas bajas priorizamos ver los productos del pedido */
+    @media (max-height: 720px) { .cart-nota-final { display: none; } #cartAhorroMsg { padding: 6px 10px !important; margin-bottom: 8px !important; } #cartAhorroMsg span { display: none; } }
     .close-cart { align-self: flex-end; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; margin-bottom: 20px; min-width: 44px; min-height: 44px; }
     
     .cart-item { display: flex; align-items: center; justify-content: space-between; background: #1a1a1a; padding: 10px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #333; }
@@ -51,6 +53,8 @@
             <strong>TOTAL <span id="cartTotalItems" style="font-size: 0.9rem; color: #888;"></span>:</strong> 
             <span id="cartTotal">$0 COP</span>
         </p>
-        <button class="add-to-cart-btn-final" onclick="finalizarCompra()"><i class="fab fa-whatsapp"></i> FINALIZAR COMPRA</button>
+        <p style="font-size: 0.8rem; color: #999; text-align: right; margin: -8px 0 12px;">Sin envío: te lo confirmamos por WhatsApp</p>
+        <button class="add-to-cart-btn-final" onclick="finalizarCompra()"><i class="fab fa-whatsapp"></i> FINALIZAR POR WHATSAPP</button>
+        <p class="cart-nota-final" style="font-size: 0.78rem; color: #999; text-align: center; margin-top: 10px; line-height: 1.35;">Se abre WhatsApp con tu pedido ya escrito. Ahí te confirmamos envío y forma de pago. Todavía no pagas nada.</p>
     </div>
 </div>
