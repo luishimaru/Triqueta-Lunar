@@ -11,6 +11,54 @@ function agregarAlCarrito(banda, imagen, tipo, precio, carpetaOrigen) {
     actualizarCarritoUI();
     const btn = document.getElementById('openCartBtn');
     if(btn) { btn.style.transform = 'scale(1.2)'; setTimeout(() => btn.style.transform = '', 200); }
+    mostrarAvisoAnadido(banda, carrito[idProducto].cantidad);
+}
+
+// Aviso breve de "añadido al carrito" (con acceso directo al pedido)
+let avisoTimer;
+function mostrarAvisoAnadido(nombre, cantidad) {
+    const sidebar = document.getElementById('cartSidebar');
+    if (sidebar && sidebar.classList.contains('open')) return; // el carrito ya está a la vista
+    let aviso = document.getElementById('avisoAnadido');
+    if (!aviso) {
+        document.body.insertAdjacentHTML('beforeend', `
+            <style>
+                .aviso-anadido {
+                    position: fixed; left: 50%; bottom: 95px; z-index: 2400;
+                    transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+                    display: flex; align-items: center; gap: 12px;
+                    width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 12px 10px 16px;
+                    background: #0e0a0a; color: #fff; border: 2px solid #882222; border-radius: 12px;
+                    box-shadow: 0 6px 22px rgba(0,0,0,.8), 0 0 14px rgba(136,34,34,.45);
+                    font-family: 'Oswald', sans-serif; letter-spacing: .5px;
+                    transition: opacity .25s ease, transform .25s ease;
+                }
+                .aviso-anadido.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+                .aviso-anadido .aviso-check { color: #25D366; font-size: 1.2rem; }
+                .aviso-anadido .aviso-texto { font-size: .95rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
+                .aviso-anadido .aviso-texto small { display: block; color: #bbb; font-size: .75rem; letter-spacing: 0; }
+                .aviso-anadido .aviso-ver {
+                    flex: 0 0 auto; background: #882222; color: #fff; border: 0; border-radius: 8px;
+                    padding: 8px 14px; min-height: 40px; font-family: inherit; font-size: .9rem; letter-spacing: 1px; cursor: pointer;
+                }
+                @media (prefers-reduced-motion: reduce) { .aviso-anadido { transition: none; } }
+            </style>
+            <div class="aviso-anadido" id="avisoAnadido" role="status" aria-live="polite">
+                <i class="fas fa-check-circle aviso-check"></i>
+                <span class="aviso-texto"></span>
+                <button class="aviso-ver" type="button">VER PEDIDO</button>
+            </div>`);
+        aviso = document.getElementById('avisoAnadido');
+        aviso.querySelector('.aviso-ver').addEventListener('click', () => {
+            aviso.classList.remove('visible');
+            document.getElementById('cartSidebar')?.classList.add('open');
+        });
+    }
+    const nom = String(nombre).replace(/</g, '&lt;');
+    aviso.querySelector('.aviso-texto').innerHTML = `Añadido: ${nom}<small>${cantidad > 1 ? cantidad + ' en tu pedido' : 'Ya está en tu pedido'}</small>`;
+    aviso.classList.add('visible');
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => aviso.classList.remove('visible'), 2800);
 }
 
 function modificarCantidad(idProducto, delta) {
@@ -330,6 +378,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 line-height: 0;
             }
             .fsw-close:hover { color: #fff; }
+            .fsw-mini { display: none; }
+            /* Versión encogida: un botón pequeño que no tapa el contenido */
+            .floating-social-widget { transition: padding .3s ease, gap .3s ease; }
+            .floating-social-widget.fsw-min { padding: 0; gap: 0; width: 46px; height: 46px; justify-content: center; border-radius: 50%; }
+            .floating-social-widget.fsw-min .fsw-text,
+            .floating-social-widget.fsw-min .fsw-icon,
+            .floating-social-widget.fsw-min .fsw-close { display: none; }
+            .floating-social-widget.fsw-min .fsw-mini { display: flex; }
+            .fsw-mini {
+                width: 46px; height: 46px; align-items: center; justify-content: center;
+                background: none; border: none; color: #fff; font-size: 1.15rem; cursor: pointer;
+            }
             
             /* Ajuste para celulares: Alineado a la izquierda, compacto y sin chocar con el carrito */
             @media (max-width: 768px) {
@@ -350,9 +410,27 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="https://www.instagram.com/triquetalunar/" target="_blank" class="fsw-icon"><i class="fab fa-instagram"></i></a>
             <a href="https://www.tiktok.com/@triquetalunar" target="_blank" class="fsw-icon"><i class="fab fa-tiktok"></i></a>
             <a href="https://www.facebook.com/TriquetaLunar" target="_blank" class="fsw-icon"><i class="fab fa-facebook-f"></i></a>
-            <button class="fsw-close" onclick="document.getElementById('socialWidget').style.display='none'">&times;</button>
+            <button class="fsw-close" id="fswClose" aria-label="Minimizar">&times;</button>
+            <button class="fsw-mini" id="fswMini" aria-label="Ver redes sociales"><i class="fas fa-share-alt"></i></button>
         </div>
     `;
     
     document.body.insertAdjacentHTML('beforeend', socialWidgetHTML);
+
+    // Se encoge solo a los pocos segundos (y al pulsar la ×) para no tapar el catálogo;
+    // al tocar el botón vuelve a abrirse.
+    const widget = document.getElementById('socialWidget');
+    let encogerTimer;
+    const encoger = () => { widget.classList.add('fsw-min'); sessionStorage.setItem('fswMin', '1'); };
+    const expandir = () => {
+        widget.classList.remove('fsw-min');
+        clearTimeout(encogerTimer);
+        encogerTimer = setTimeout(encoger, 6000);
+    };
+    document.getElementById('fswClose').addEventListener('click', encoger);
+    document.getElementById('fswMini').addEventListener('click', expandir);
+    widget.addEventListener('mouseenter', () => clearTimeout(encogerTimer));
+    widget.addEventListener('mouseleave', () => { if (!widget.classList.contains('fsw-min')) encogerTimer = setTimeout(encoger, 3000); });
+    if (sessionStorage.getItem('fswMin') === '1') widget.classList.add('fsw-min');
+    else encogerTimer = setTimeout(encoger, 6000);
 });
