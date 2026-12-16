@@ -231,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
             else if (rutaActual.includes('index')) idBoton = 'nav-inicio';
             let botonActivo = document.getElementById(idBoton);
             if (botonActivo) botonActivo.classList.add('active');
+            menuQueSeEsconde();
         }).catch(err => console.error('Error cargando header:', err));
     }
 
@@ -434,3 +435,31 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sessionStorage.getItem('fswMin') === '1') widget.classList.add('fsw-min');
     else encogerTimer = setTimeout(encoger, 6000);
 });
+
+// En celular el menú (3 filas) ocupa mucho espacio: se esconde al bajar y reaparece al subir.
+// El aspecto del menú no cambia.
+function menuQueSeEsconde() {
+    const nav = document.querySelector('.main-nav');
+    if (!nav || document.getElementById('menuEscondeCSS')) return;
+    document.head.insertAdjacentHTML('beforeend', `<style id="menuEscondeCSS">
+        @media (max-width: 768px) {
+            .main-nav { transition: transform .3s ease; will-change: transform; }
+            .main-nav.nav-oculto { transform: translateY(-100%); }
+        }
+        @media (prefers-reduced-motion: reduce) { .main-nav { transition: none; } }
+    </style>`);
+    const movil = window.matchMedia('(max-width: 768px)');
+    let ultimoY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const y = window.scrollY, delta = y - ultimoY;
+            if (!movil.matches || y < 120) nav.classList.remove('nav-oculto');
+            else if (delta > 8) nav.classList.add('nav-oculto');
+            else if (delta < -8) nav.classList.remove('nav-oculto');
+            if (Math.abs(delta) > 8) ultimoY = y;
+            ticking = false;
+        });
+    }, { passive: true });
+}

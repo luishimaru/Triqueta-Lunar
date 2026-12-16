@@ -79,7 +79,8 @@
 
         /* --- BANNER DE PRECIOS CAMISETAS --- */
         .pricing-banner { background: linear-gradient(145deg, #111 0%, #0a0a0a 100%); border: 1px solid #333; border-radius: 10px; padding: 20px; margin-bottom: 3rem; width: 100%; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
-        .pricing-banner h3 { font-family: 'Oswald', sans-serif; color: var(--accent-red); font-size: 1.5rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .pricing-banner h3 { font-family: 'Oswald', sans-serif; color: var(--accent-red); font-size: 1.5rem; margin-bottom: 15px; letter-spacing: 1px; text-wrap: balance; }
+        @media (max-width: 480px) { .pricing-banner h3 { font-size: 1.25rem; letter-spacing: .5px; } }
         .pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
         .price-item { background: #1a1a1a; padding: 15px; border-radius: 8px; border: 1px solid #2a2a2a; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
         .price-item.highlight { background: rgba(136, 34, 34, 0.15); border-color: var(--accent-red); box-shadow: inset 0 0 15px rgba(136, 34, 34, 0.2); }
