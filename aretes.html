@@ -241,9 +241,9 @@
             let nombreSeguro = titulo.replace(/'/g, "\\'");
 
             card.innerHTML = `
-                <img src="aretes/${item.imagen}" alt="${titulo}" loading="lazy" style="cursor: zoom-in;" onclick="ampliarImagenGlobal(this.src)">
+                <img src="aretes/${item.imagen.replace('.png', '.webp')}" alt="${titulo}" loading="lazy" style="cursor: zoom-in;" onclick="ampliarImagenGlobal(this.src)">
                 <h3 class="pin-title">${titulo}</h3>
-                <button class="add-to-cart-btn" onclick="agregarAlCarrito('${nombreSeguro}', '${item.imagen}', 'Aretes', 5000, 'aretes')">
+                <button class="add-to-cart-btn" onclick="agregarAlCarrito('${nombreSeguro}', '${item.imagen.replace('.png', '.webp')}', 'Aretes', 5000, 'aretes')">
                     <i class="fas fa-cart-plus"></i> Añadir
                 </button>
             `;
